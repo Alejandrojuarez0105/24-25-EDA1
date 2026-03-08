@@ -1,8 +1,11 @@
+import java.util.Scanner;
+
 class Biblioteca {
     ListaCanciones canciones;
     ListaCanciones favoritas;
     ListaPlaylist playlist;
     ColaReproduccion colaReproduccion;
+    private Scanner scanner = new Scanner(System.in);
 
     public Biblioteca() {
         this.canciones = new ListaCanciones();
@@ -91,5 +94,122 @@ class Biblioteca {
     public void agregarCancionACola(Cancion cancion) {
         colaReproduccion.encolar(cancion);
         System.out.println("Añadida a la cola de reproducción: " + cancion);
+    }
+    
+    public void menu() {
+        int opcion;
+        do {
+            System.out.println("\n=== MENÚ BIBLIOTECA ===");
+            System.out.println("1. Ver todas las canciones");
+            System.out.println("2. Añadir canción a favoritos");
+            System.out.println("3. Eliminar canción de favoritos");
+            System.out.println("4. Ver canciones favoritas");
+            System.out.println("5. Crear nueva playlist");
+            System.out.println("6. Añadir canción a playlist");
+            System.out.println("7. Eliminar canción de playlist");
+            System.out.println("8. Ver playlists");
+            System.out.println("9. Ver canciones de una playlist");
+            System.out.println("10. Añadir canción a la cola de reproducción");
+            System.out.println("11. Volver al menú principal");
+            System.out.print("Seleccione una opción: ");
+
+            opcion = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (opcion) {
+
+                case 1:
+                    mostrarCanciones();
+                    break;
+
+                case 2:
+                    mostrarCanciones();
+                    System.out.print("Seleccione la canción a añadir a favoritos: ");
+                    int indiceFavorito = scanner.nextInt();
+                    Cancion cancionFavorita = canciones.obtenerCancion(indiceFavorito - 1);
+                    agregarFavorito(cancionFavorita);
+                    break;
+
+                case 3:
+                    verFavoritos();
+                    System.out.print("Seleccione la canción a eliminar de favoritos: ");
+                    int indiceEliminar = scanner.nextInt();
+                    Cancion eliminar = favoritas.obtenerCancion(indiceEliminar - 1);
+                    eliminarFavorito(eliminar);
+                    break;
+
+                case 4:
+                    verFavoritos();
+                    break;
+
+                case 5:
+                    scanner.nextLine();
+                    System.out.print("Nombre de la nueva playlist: ");
+                    String nombre = scanner.nextLine();
+                    crearPlaylist(nombre);
+                    break;
+
+                case 6:
+                    verPlaylists();
+                    System.out.print("Seleccione una playlist: ");
+                    int indicePlaylist = scanner.nextInt();
+                    Playlist p = playlist.obtenerPlaylist(indicePlaylist - 1);
+
+                    mostrarCanciones();
+                    System.out.print("Seleccione una canción para añadir: ");
+                    int indiceCancion = scanner.nextInt();
+
+                    Cancion c = canciones.obtenerCancion(indiceCancion - 1);
+                    agregarCancionAPlaylist(p, c);
+                    break;
+
+                case 7:
+                    verPlaylists();
+                    System.out.print("Seleccione una playlist: ");
+                    int indiceEliminarPlaylist = scanner.nextInt();
+
+                    Playlist pEliminar = playlist.obtenerPlaylist(indiceEliminarPlaylist - 1);
+
+                    pEliminar.mostrarCanciones();
+
+                    System.out.print("Seleccione una canción a eliminar: ");
+                    int indiceCancionEliminar = scanner.nextInt();
+
+                    Cancion cEliminar = pEliminar.obtenerCancion(indiceCancionEliminar - 1);
+
+                    eliminarCancionDePlaylist(pEliminar, cEliminar);
+                    break;
+
+                case 8:
+                    verPlaylists();
+                    break;
+
+                case 9:
+                    verPlaylists();
+                    System.out.print("Seleccione una playlist: ");
+                    int indiceVer = scanner.nextInt();
+
+                    Playlist pVer = playlist.obtenerPlaylist(indiceVer - 1);
+                    verCancionesDePlaylist(pVer);
+                    break;
+
+                case 10:
+                    mostrarCanciones();
+                    System.out.print("Seleccione una canción para añadir a la cola de reproducción: ");
+                    int indiceCola = scanner.nextInt();
+
+                    Cancion cola = canciones.obtenerCancion(indiceCola - 1);
+                    agregarCancionACola(cola);
+                    break;
+
+                case 11:
+                    System.out.println("Volviendo al menú principal...");
+                    break;
+
+                default:
+                    System.out.println("Opción no válida");
+            }
+
+        } while (opcion != 11);
     }
 }
